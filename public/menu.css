@@ -1,0 +1,108 @@
+*{
+    margin: 0%;
+    padding:0%;
+}
+body,html{
+    height: 100%;
+    width: 100%;
+}
+
+#h{
+    height: 20%;
+    background-color: lavender ;
+    color:crimson;
+    font-size: 60px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+         
+}
+ 
+#h h3 {
+      animation: mation 3s ease-in-out infinite alternate;
+      
+}
+#whole{
+background-color: lavender;
+height: 100%;
+width:100%;
+
+}
+#m{
+    height: 80%;
+    display: flex;
+justify-content: space-around;
+align-items: center;
+
+}
+#whole2{
+    background-color:lavender ;
+height: 100%;
+width:100%;
+display: flex;
+justify-content: space-around;
+align-items: center;
+}
+#whole3{
+      background-color:lavender;
+      
+      
+height: 100%;
+width:100%;
+display: flex;
+justify-content: space-around;
+align-items: center;
+}
+
+
+.subdiv{
+height: 500px;
+width: 400px;
+background-color: white;
+border-radius: 10%;
+border-top: 10px solid rgb(202, 140, 150) ;
+border-right:5px solid  rgb(202, 140, 150) ;
+display: flex;
+justify-content: center;
+color: rgb(122, 4, 24)  ;
+animation: ani 2s linear 0s infinite alternate;
+background-image: url(https://plus.unsplash.com/premium_photo-1663839331203-cf50957b554e?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+background-size: cover;
+}
+th{ 
+font-size: x-large;}
+.subdiv:hover{ 
+    width: 450px;
+    height: 550px;
+    background-color:rgb(214, 239, 249);
+}
+
+td{
+    font-weight: 700;
+}
+
+caption{
+    font-size: xx-large;
+    font-weight: 900;
+    
+}
+@keyframes ani{
+    from{
+        color:black;
+    }
+    to{
+        color:crimson;
+    }
+}
+@keyframes mation{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+table{
+     font-size: large;
+}

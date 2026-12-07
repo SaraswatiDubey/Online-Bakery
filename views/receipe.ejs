@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>receipe</title>
+  <link rel="stylesheet" href="/receipe.css">
+  <!-- <script src="https://unpkg.com/axios/dist/axios.min.js"></script> -->
+</head>
+
+<body>
+  <div class="container">
+    <h1 style = "color: azure;">share your receipes with others {enjoy baking } </h1>
+    <a id="newPostBtn" href="/new">Share new receipes</a>
+    <ul id="postsList">
+      <% receipes.forEach(receipe=> { %>
+        <li>
+          <h2>
+            <%=receipe.title%>
+          </h2>
+          <small>
+            <%=receipe.date %>
+          </small>
+          <p>
+            <%=receipe.content%>
+          </p>
+          <small>By: <%=receipe.author%> </small>
+          <a class="edit" href="/edit/<%= receipe.id %>">Edit</a>
+          <a class="delete" href="/api/receipes/delete/<%= receipe.id %>">remove</a>
+        </li>
+        <% }); %>
+    </ul>
+    <button id="reverse"> <a  id ="anchor-home" href="/home"> <big>DONE</big> </a></button>
+  </div>
+
+</body>
+
+</html>

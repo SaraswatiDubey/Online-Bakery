@@ -1,0 +1,13 @@
+.dishes{
+    width :250px;
+    height : 250px; 
+    margin : 50px
+    
+}
+.dishss{
+    display: flex;
+}
+#searchfor{
+    height: 60px;
+;
+}
