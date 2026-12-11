@@ -106,3 +106,57 @@ caption{
 table{
      font-size: large;
 }
+/* Database Products Section */
+
+#database-products {
+    background-color: lavender;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+#database-products h2 {
+    color: crimson;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+#product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.product-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    border-top: 6px solid rgb(202, 140, 150);
+    border-right: 4px solid rgb(202, 140, 150);
+    color: rgb(122, 4, 24);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.product-card p {
+    margin: 8px 0;
+    font-size: 16px;
+}
