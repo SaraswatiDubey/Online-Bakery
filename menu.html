@@ -187,6 +187,40 @@
 <section id="database-products">
     <h2>Our Products</h2>
 
+    <!-- Search -->
+    <input
+        type="text"
+        id="search-input"
+        placeholder="Search products..."
+    >
+
+    <!-- Category Filter -->
+    <select id="category-filter">
+        <option value="all">All Categories</option>
+    </select>
+
+    <!-- Price Filter -->
+    <input
+        type="number"
+        id="min-price"
+        placeholder="Minimum price"
+        min="0"
+    >
+
+    <input
+        type="number"
+        id="max-price"
+        placeholder="Maximum price"
+        min="0"
+    >
+
+    <!-- Sorting -->
+    <select id="sort-products">
+        <option value="default">Default order</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+    </select>
+
     <div id="product-container">
         <p>Loading products...</p>
     </div>
