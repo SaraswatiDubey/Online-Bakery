@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping Cart - Online Bakery</title>
+
+    <link rel="stylesheet" href="/css/cart.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My Shopping Cart</h1>
+        <a href="/menu.html">Continue Shopping</a>
+    </header>
+
+    <main>
+        <div id="cart-container">
+            Loading your cart...
+        </div>
+
+        <div id="cart-summary"></div>
+        <div id="checkout-section">
+    <button id="checkout-button">
+        Proceed to Checkout
+    </button>
+</div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/cart.js"></script>
+
+</body>
+</html>

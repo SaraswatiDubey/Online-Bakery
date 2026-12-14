@@ -8,6 +8,27 @@ const sortSelect = document.getElementById("sort-products");
 
 // Store all products fetched from the database
 let allProducts = [];
+const cartCountElement = document.getElementById("cart-count");
+
+// Fetch and update cart count
+async function updateCartCount() {
+    try {
+        const response = await window.api.get("/cart");
+
+        const cartItems = response.data.cartItems;
+
+        const totalItems = cartItems.reduce(
+            (total, item) => total + Number(item.quantity),
+            0
+        );
+
+        cartCountElement.textContent = totalItems;
+        localStorage.setItem("cartCount", totalItems);
+
+    } catch (error) {
+        console.error("Unable to fetch cart count:", error);
+    }
+}
 
 // Fetch products from the API
 async function loadProducts() {
@@ -95,13 +116,37 @@ function displayProducts(products) {
             card.appendChild(image);
         }
 
-        // View Details button
+       // View Details button
 const detailsButton = document.createElement("button");
 
 detailsButton.textContent = "View Details";
 
 detailsButton.addEventListener("click", () => {
     window.location.href = `/product-details.html?id=${product.id}`;
+});
+
+// Add to Cart button
+const cartButton = document.createElement("button");
+
+cartButton.textContent = "Add to Cart";
+
+cartButton.addEventListener("click", async () => {
+    try {
+       const response = await window.api.post("/cart", {
+    itemId: product.id
+});
+
+        alert(response.data.message || "Product added to cart!");
+        await updateCartCount();
+
+    } catch (error) {
+        console.error("Add to Cart error:", error);
+
+        alert(
+            error.response?.data?.message ||
+            "Unable to add product to cart."
+        );
+    }
 });
 
 card.append(
@@ -111,7 +156,8 @@ card.append(
     rating,
     description,
     stock,
-    detailsButton
+    detailsButton,
+    cartButton
 );
         productContainer.appendChild(card);
     });
@@ -198,5 +244,11 @@ maxPriceInput.addEventListener("input", filterProducts);
 
 sortSelect.addEventListener("change", filterProducts);
 
-// Start loading products
+// Start loading products and cart count
 loadProducts();
+updateCartCount();
+
+// Refresh cart count whenever user returns to menu
+window.addEventListener("pageshow", () => {
+    updateCartCount();
+});

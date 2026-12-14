@@ -55,8 +55,20 @@ const db = new pg.Client({
 });
 db.connect();
 
+// PostgreSQL connection pool for order transactions
+const orderPool = new pg.Pool({
+    user: process.env.PG_USER,
+    host: process.env.PG_HOST,
+    database: process.env.PG_DATABASE,
+    password: process.env.PG_PASSWORD,
+    port: process.env.PG_PORT,
+});
+
 app.get("/", (req, res) => {
   res.render("home.ejs");
+});
+app.get("/menu.html", (req, res) => {
+  res.sendFile(__dirname + "/menu.html");
 });
 
 app.get("/login", (req, res) => {
@@ -573,6 +585,388 @@ if (!/^[1-9]\d*$/.test(id)) {
     message: "Internal server error"
   });
 }
+});
+// ADD PRODUCT TO CART
+app.post("/api/cart", async (req, res) => {
+ 
+
+  if (!req.isAuthenticated()) {
+    return res.status(401).json({
+      message: "Please login to add products to cart"
+    });
+  }
+
+  const userId = req.user.id;
+  const { itemId } = req.body;
+
+  // Validate product ID
+  if (!Number.isInteger(Number(itemId)) || Number(itemId) <= 0) {
+    return res.status(400).json({
+      message: "Invalid product ID"
+    });
+  }
+
+  try {
+    // Check whether product exists
+    const product = await db.query(
+      "SELECT id FROM items WHERE id = $1",
+      [itemId]
+    );
+
+    if (product.rows.length === 0) {
+      return res.status(404).json({
+        message: "Product not found"
+      });
+    }
+
+    // Add product or increase its quantity
+    const result = await db.query(
+      `INSERT INTO cart_items (user_id, item_id, quantity)
+       VALUES ($1, $2, 1)
+       ON CONFLICT (user_id, item_id)
+       DO UPDATE SET quantity = cart_items.quantity + 1
+       RETURNING *`,
+      [userId, itemId]
+    );
+
+    res.status(200).json({
+      message: "Product added to cart successfully",
+      cartItem: result.rows[0]
+    });
+
+  } catch (error) {
+    console.error("Add to cart error:", error);
+    res.status(500).json({
+      message: "Unable to add product to cart"
+    });
+  }
+});
+// GET CART ITEMS
+app.get("/api/cart", async (req, res) => {
+
+  // Check authentication
+  if (!req.isAuthenticated()) {
+    return res.status(401).json({
+      message: "Please login to view your cart"
+    });
+  }
+
+  const userId = req.user.id;
+
+  try {
+    const result = await db.query(
+      `SELECT 
+          cart_items.id AS cart_id,
+          cart_items.item_id,
+          cart_items.quantity,
+          items.name,
+          items.price,
+          items.image_url,
+          items.description
+       FROM cart_items
+       JOIN items
+       ON cart_items.item_id = items.id
+       WHERE cart_items.user_id = $1
+       ORDER BY cart_items.id DESC`,
+      [userId]
+    );
+
+    res.status(200).json({
+      message: "Cart fetched successfully",
+      cartItems: result.rows
+    });
+
+  } catch (error) {
+    console.error("Get cart error:", error);
+
+    res.status(500).json({
+      message: "Unable to fetch cart"
+    });
+  }
+}
+
+
+);
+// UPDATE CART ITEM QUANTITY
+app.patch("/api/cart/:itemId", async (req, res) => {
+
+    if (!req.isAuthenticated()) {
+        return res.status(401).json({
+            message: "Please login first"
+        });
+    }
+
+    const userId = req.user.id;
+    const itemId = Number(req.params.itemId);
+    const { quantity } = req.body;
+
+    if (!Number.isInteger(itemId) || itemId <= 0 ||
+        !Number.isInteger(quantity) || quantity <= 0) {
+        return res.status(400).json({
+            message: "Invalid product ID or quantity"
+        });
+    }
+
+    try {
+        const result = await db.query(
+            `UPDATE cart_items
+             SET quantity = $1
+             WHERE user_id = $2 AND item_id = $3
+             RETURNING *`,
+            [quantity, userId, itemId]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Cart item not found"
+            });
+        }
+
+        res.status(200).json({
+            message: "Cart quantity updated successfully",
+            cartItem: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Update cart error:", error);
+
+        res.status(500).json({
+            message: "Unable to update cart quantity"
+        });
+    }
+});
+// REMOVE PRODUCT FROM CART
+app.delete("/api/cart/:itemId", async (req, res) => {
+
+    if (!req.isAuthenticated()) {
+        return res.status(401).json({
+            message: "Please login first"
+        });
+    }
+
+    const userId = req.user.id;
+    const itemId = Number(req.params.itemId);
+
+    if (!Number.isInteger(itemId) || itemId <= 0) {
+        return res.status(400).json({
+            message: "Invalid product ID"
+        });
+    }
+
+    try {
+        const result = await db.query(
+            `DELETE FROM cart_items
+             WHERE user_id = $1 AND item_id = $2
+             RETURNING *`,
+            [userId, itemId]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Cart item not found"
+            });
+        }
+
+        res.status(200).json({
+            message: "Product removed from cart successfully"
+        });
+
+    } catch (error) {
+        console.error("Remove cart error:", error);
+
+        res.status(500).json({
+            message: "Unable to remove product from cart"
+        });
+    }
+});
+
+// PLACE ORDER
+app.post("/api/orders", async (req, res) => {
+
+    // Check authentication
+    if (!req.isAuthenticated()) {
+        return res.status(401).json({
+            message: "Please login to place an order"
+        });
+    }
+
+    const userId = req.user.id;
+
+    const {
+        customerName,
+        customerPhone,
+        customerEmail,
+        deliveryAddress,
+        city,
+        pincode
+    } = req.body;
+
+    // Validate customer details
+    if (
+        typeof customerName !== "string" ||
+        customerName.trim().length < 3 ||
+        typeof customerPhone !== "string" ||
+        !/^[0-9]{10}$/.test(customerPhone) ||
+        typeof customerEmail !== "string" ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail) ||
+        typeof deliveryAddress !== "string" ||
+        deliveryAddress.trim().length < 10 ||
+        typeof city !== "string" ||
+        city.trim().length < 2 ||
+        typeof pincode !== "string" ||
+        !/^[0-9]{6}$/.test(pincode)
+    ) {
+        return res.status(400).json({
+            message: "Invalid customer or delivery details"
+        });
+    }
+
+    let client;
+
+    try {
+
+        // Get a dedicated database connection
+        client = await orderPool.connect();
+
+        // Start transaction
+        await client.query("BEGIN");
+
+        // Fetch cart products and lock product rows
+        const cartResult = await client.query(
+            `SELECT
+                cart_items.item_id,
+                cart_items.quantity,
+                items.name,
+                items.price,
+                items.stock,
+                items.is_available
+             FROM cart_items
+             JOIN items ON cart_items.item_id = items.id
+             WHERE cart_items.user_id = $1
+             FOR UPDATE OF items`,
+            [userId]
+        );
+
+        const cartItems = cartResult.rows;
+
+        if (cartItems.length === 0) {
+            await client.query("ROLLBACK");
+
+            return res.status(400).json({
+                message: "Your cart is empty"
+            });
+        }
+
+        // Check product availability and stock
+        for (const item of cartItems) {
+
+            if (
+                item.is_available !== true ||
+                item.stock < item.quantity
+            ) {
+                throw new Error(
+                    `${item.name} is unavailable or has insufficient stock`
+                );
+            }
+        }
+
+        // Calculate total amount using database prices
+        let totalAmount = 0;
+
+        for (const item of cartItems) {
+            totalAmount +=
+                Number(item.price) * Number(item.quantity);
+        }
+
+        // Insert order
+        const orderResult = await client.query(
+            `INSERT INTO orders
+            (
+                user_id,
+                total_amount,
+                customer_name,
+                customer_phone,
+                customer_email,
+                delivery_address,
+                city,
+                pincode
+            )
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+            RETURNING id`,
+            [
+                userId,
+                totalAmount,
+                customerName.trim(),
+                customerPhone,
+                customerEmail.trim(),
+                deliveryAddress.trim(),
+                city.trim(),
+                pincode
+            ]
+        );
+
+        const orderId = orderResult.rows[0].id;
+
+        // Insert individual order products
+        for (const item of cartItems) {
+
+            await client.query(
+                `INSERT INTO order_items
+                (order_id, item_id, quantity, price)
+                VALUES ($1,$2,$3,$4)`,
+                [
+                    orderId,
+                    item.item_id,
+                    item.quantity,
+                    item.price
+                ]
+            );
+
+            // Reduce product stock
+            await client.query(
+                `UPDATE items
+                 SET stock = stock - $1
+                 WHERE id = $2`,
+                [item.quantity, item.item_id]
+            );
+        }
+
+        // Clear customer's cart
+        await client.query(
+            "DELETE FROM cart_items WHERE user_id = $1",
+            [userId]
+        );
+
+        // Commit transaction
+        await client.query("COMMIT");
+
+        res.status(201).json({
+            message: "Order placed successfully!",
+            orderId: orderId,
+            totalAmount: totalAmount
+        });
+
+    } catch (error) {
+
+        if (client) {
+            await client.query("ROLLBACK");
+        }
+
+        console.error("Place order error:", error);
+
+        res.status(500).json({
+            message: error.message.includes("unavailable") ||
+                     error.message.includes("insufficient stock")
+                ? error.message
+                : "Unable to place order. Please try again."
+        });
+
+    } finally {
+
+        if (client) {
+            client.release();
+        }
+    }
 });
 
 app.listen(port, () => {
