@@ -943,3 +943,57 @@ border-radius: 20%;
     margin: 0;
     cursor: pointer;
 }
+
+/* Fix Vegan and Non-Vegan buttons on mobile */
+@media screen and (max-width: 600px) {
+
+    #left {
+        height: auto;
+        min-height: 330px;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    #leftupper {
+        height: auto;
+        min-height: 80px;
+        text-align: center;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    #leftmiddle {
+        height: auto;
+        margin: 10px 0;
+        padding: 5px;
+        text-align: center;
+    }
+
+    #leftbottom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    #bot,
+    #ton {
+        width: 100%;
+        max-width: 220px;
+        min-height: 50px;
+        height: auto;
+        margin: 0;
+        padding: 12px;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    #bot a {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+}
