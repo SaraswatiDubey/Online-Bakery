@@ -1,0 +1,220 @@
+/* General Reset */
+
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html, body {
+min-height: 100%;
+width: 100%;
+font-family: Arial, sans-serif;
+background-color: lavender;
+color: #333;
+}
+
+/* Header */
+header {
+background-color: lavender;
+color: crimson;
+padding: 25px 50px;
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+border-bottom: 3px solid rgb(202, 140, 150);
+}
+
+header h1 {
+font-size: 40px;
+text-align: center;
+}
+
+header a {
+position: absolute;
+right: 50px;
+text-decoration: none;
+color: white;
+background-color: crimson;
+padding: 12px 22px;
+border-radius: 25px;
+font-size: 17px;
+font-weight: bold;
+transition: 0.3s ease;
+}
+
+header a:hover {
+background-color: darkred;
+transform: scale(1.05);
+}
+
+/* Main Section */
+main {
+display: flex;
+justify-content: center;
+align-items: flex-start;
+gap: 40px;
+padding: 40px;
+}
+
+/* Customer Details and Order Summary */
+#customer-details,
+#order-summary {
+background-color: white;
+padding: 30px;
+border-radius: 18px;
+border-top: 7px solid rgb(202, 140, 150);
+border-right: 4px solid rgb(202, 140, 150);
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+#customer-details {
+width: 55%;
+max-width: 650px;
+}
+
+#order-summary {
+width: 40%;
+max-width: 450px;
+}
+
+/* Section Headings */
+#customer-details h2,
+#order-summary h2 {
+color: crimson;
+font-size: 27px;
+margin-bottom: 25px;
+text-align: center;
+}
+
+/* Form Labels */
+#checkout-form label {
+display: block;
+font-size: 16px;
+font-weight: bold;
+color: rgb(122, 4, 24);
+margin-bottom: 8px;
+margin-top: 18px;
+}
+
+/* Form Inputs */
+#checkout-form input,
+#checkout-form textarea {
+width: 100%;
+padding: 13px;
+font-size: 16px;
+border: 1.5px solid #ccc;
+border-radius: 8px;
+outline: none;
+transition: 0.3s ease;
+background-color: #fafafa;
+}
+
+#checkout-form input {
+height: 45px;
+}
+
+#checkout-form textarea {
+height: 110px;
+resize: vertical;
+}
+
+/* Input Focus */
+#checkout-form input:focus,
+#checkout-form textarea:focus {
+border-color: crimson;
+box-shadow: 0 0 6px rgba(220, 20, 60, 0.25);
+background-color: white;
+}
+
+/* Place Order Button */
+#checkout-form button {
+width: 100%;
+padding: 15px;
+margin-top: 28px;
+background-color: crimson;
+color: white;
+border: none;
+border-radius: 10px;
+font-size: 19px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s ease;
+}
+
+#checkout-form button:hover {
+background-color: darkred;
+transform: translateY(-3px);
+box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Order Summary */
+#checkout-items {
+font-size: 16px;
+line-height: 1.8;
+color: #444;
+margin-bottom: 20px;
+}
+
+#checkout-total {
+border-top: 2px solid lavender;
+padding-top: 18px;
+margin-top: 15px;
+font-size: 22px;
+font-weight: bold;
+color: crimson;
+}
+
+/* Responsive Design */
+@media (max-width: 850px) {
+main {
+flex-direction: column;
+align-items: center;
+padding: 25px 15px;
+}
+
+#customer-details,
+#order-summary {
+    width: 100%;
+    max-width: 650px;
+}
+
+header {
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+header a {
+    position: static;
+    margin-left: 15px;
+    font-size: 14px;
+    padding: 10px 14px;
+}
+
+}
+
+@media (max-width: 480px) {
+header {
+flex-direction: column;
+gap: 15px;
+}
+
+header a {
+    margin: 0;
+}
+
+#customer-details,
+#order-summary {
+    padding: 20px;
+}
+
+#customer-details h2,
+#order-summary h2 {
+    font-size: 23px;
+}
+
+}

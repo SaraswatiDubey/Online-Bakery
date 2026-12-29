@@ -14,3 +14,131 @@ body {
   color: #fff;
   background-color: #000;
 }
+
+/* =================================
+   HOME PAGE STYLING
+================================= */
+
+.home-hero {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #f7f2fa, #eee4f3);
+}
+
+.home-content {
+    width: 100%;
+    max-width: 700px;
+    padding: 55px 35px;
+    background-color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(80, 45, 75, 0.10);
+}
+
+.home-icon {
+    margin-bottom: 20px;
+}
+
+.home-icon i {
+    font-size: 65px;
+    color: #842b49;
+}
+
+.home-content h1 {
+    font-size: 52px;
+    font-weight: 700;
+    color: #842b49;
+    margin-bottom: 15px;
+}
+
+.home-content p {
+    font-size: 18px;
+    color: #806b82;
+    margin-bottom: 30px;
+}
+
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.home-buttons .btn {
+    min-width: 130px;
+    padding: 11px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Register button */
+.home-register-btn {
+    background-color: #842b49;
+    color: #ffffff;
+    border: 1px solid #842b49;
+}
+
+.home-register-btn:hover {
+    background-color: #672039;
+    color: #ffffff;
+}
+
+/* Login button */
+.home-login-btn {
+    background-color: #ffffff;
+    color: #842b49;
+    border: 1px solid #842b49;
+}
+
+.home-login-btn:hover {
+    background-color: #842b49;
+    color: #ffffff;
+}
+
+/* Mobile responsive */
+@media (max-width: 576px) {
+    .home-hero {
+        min-height: 70vh;
+        padding: 30px 15px;
+    }
+
+    .home-content {
+        padding: 40px 20px;
+    }
+
+    .home-content h1 {
+        font-size: 38px;
+    }
+
+    .home-content p {
+        font-size: 16px;
+    }
+
+    .home-icon i {
+        font-size: 52px;
+    }
+
+    .home-buttons {
+        flex-direction: column;
+    }
+
+    .home-buttons .btn {
+        width: 100%;
+    }
+}
+/* Visit Bakery Button */
+.home-project-btn {
+    background-color: #f3eaf7;
+    color: #842b49;
+    border: 1px solid #d9c9df;
+}
+
+.home-project-btn:hover {
+    background-color: #842b49;
+    color: #ffffff;
+    border-color: #842b49;
+}

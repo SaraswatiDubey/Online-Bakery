@@ -1,0 +1,159 @@
+/* =================================
+   LOGIN & REGISTER PAGE STYLING
+================================= */
+
+.auth-container {
+    max-width: 950px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+/* Page heading */
+.auth-container h1 {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #842b49;
+    margin-bottom: 30px;
+}
+
+/* Authentication cards */
+.auth-container .card {
+    height: 100%;
+    border: 1px solid #e8ddea;
+    border-radius: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 6px 22px rgba(80, 45, 75, 0.09);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-container .card:hover {
+    box-shadow: 0 10px 28px rgba(80, 45, 75, 0.14);
+}
+
+.auth-container .card-body {
+    padding: 32px;
+}
+
+/* Labels */
+.auth-container label {
+    font-weight: 600;
+    color: #49364c;
+    margin-bottom: 8px;
+}
+
+/* Input fields */
+.auth-container .form-control {
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    border: 1px solid #d9c9df;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 15px;
+    background-color: #fcfaff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-container .form-control:focus {
+    border-color: #a64d70;
+    box-shadow: 0 0 0 3px rgba(166, 77, 112, 0.13);
+    outline: none;
+    background-color: #ffffff;
+}
+
+/* Main buttons */
+.auth-container .btn-dark {
+    background-color: #842b49;
+    border-color: #842b49;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.auth-container .btn-dark:hover {
+    background-color: #672039;
+    border-color: #672039;
+}
+
+/* Google authentication card */
+.auth-container .col-sm-4 .card {
+    background-color: #f7f2fa;
+}
+
+.auth-container .col-sm-4 .btn {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #e2d5e8;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #49364c;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.auth-container .col-sm-4 .btn:hover {
+    background-color: #842b49;
+    color: #ffffff;
+    border-color: #842b49;
+    text-decoration: none;
+}
+
+/* Google icon */
+.auth-container .fa-google {
+    margin-right: 8px;
+    color: #db4437;
+}
+
+.auth-container .col-sm-4 .btn:hover .fa-google {
+    color: #ffffff;
+}
+
+/* Tablet and mobile */
+@media (max-width: 767px) {
+    .auth-container {
+        margin: 30px auto;
+        padding: 15px;
+    }
+
+    .auth-container h1 {
+        font-size: 29px;
+    }
+
+    .auth-container .card-body {
+        padding: 24px;
+    }
+
+    .auth-container .row > div {
+        margin-bottom: 18px;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+    .auth-container {
+        margin: 18px auto;
+        padding: 12px;
+    }
+
+    .auth-container h1 {
+        font-size: 26px;
+        margin-bottom: 22px;
+    }
+
+    .auth-container .card-body {
+        padding: 20px;
+    }
+
+    .auth-container .btn {
+        width: 100%;
+    }
+}
+.auth-subtitle {
+    text-align: center;
+    color: #806b82;
+    margin-top: -20px;
+    margin-bottom: 30px;
+    font-size: 15px;
+}

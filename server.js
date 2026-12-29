@@ -9,17 +9,24 @@ import GoogleStrategy from "passport-google-oauth2";
 import session from "express-session";
 import env from "dotenv";
 import pgSession from "connect-pg-simple";
+import path from "path";
 
 import { fileURLToPath } from "url";
 import axios from "axios";
 
+env.config(); 
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
-const port = 3000;
-const API_URL = "http://localhost:4000";
+app.set("trust proxy", 1);
+const port = process.env.PORT || 3000;
+
+const API_URL =
+  process.env.API_URL || "http://localhost:4000";
+
 const saltRounds = 10;
 
-env.config(); 
+
 
 app.use(express.urlencoded({ extended: true }));
 const PgSession = pgSession(session);
@@ -33,18 +40,132 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+      maxAge: 1000 * 60 * 60 * 24 * 7,
       httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
     },
   })
 );
-app.use(express.static("public"));
+
+
 
 
 app.use(bodyParser.json());
 app.set("view engine", "ejs");
 app.use(passport.initialize());
 app.use(passport.session());
+
+// Protect direct access to cart.html
+app.get("/cart.html", (req, res) => {
+    if (!req.isAuthenticated()) {
+        return res.redirect("/login");
+    }
+
+    return res.redirect("/cart");
+});
+
+// Protect direct access to checkout.html
+app.get("/checkout.html", (req, res) => {
+    if (!req.isAuthenticated()) {
+        return res.redirect("/login");
+    }
+
+    return res.redirect("/checkout");
+});
+function ensureAuthenticated(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+
+    return res.redirect("/login");
+}
+// API: Fetch orders of the logged-in user
+app.get("/api/orders", async (req, res) => {
+
+    // Check authentication
+    if (!req.isAuthenticated()) {
+        return res.status(401).json({
+            success: false,
+            message: "Please login to view your orders."
+        });
+    }
+
+    try {
+        const result = await db.query(
+            `SELECT
+                o.id AS order_id,
+                o.created_at,
+                o.total_amount,
+                o.status,
+
+                COALESCE(
+                    json_agg(
+                        json_build_object(
+                            'item_id', oi.item_id,
+                            'product_name', i.name,
+                            'quantity', oi.quantity,
+                            'price', oi.price
+                        ) ORDER BY oi.id
+                    ) FILTER (WHERE oi.id IS NOT NULL),
+                    '[]'::json
+                ) AS products
+
+            FROM orders o
+
+            LEFT JOIN order_items oi
+                ON o.id = oi.order_id
+
+            LEFT JOIN items i
+                ON oi.item_id = i.id
+
+            WHERE o.user_id = $1
+
+            GROUP BY o.id
+
+            ORDER BY o.created_at DESC`,
+            [req.user.id]
+        );
+
+        res.status(200).json({
+            success: true,
+            orders: result.rows
+        });
+
+    } catch (err) {
+        console.error("Error fetching order history:", err);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to fetch order history."
+        });
+    }
+});
+
+app.get("/cart", ensureAuthenticated, (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "cart.html"));
+});
+
+app.get("/checkout", ensureAuthenticated, (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "checkout.html"));
+});
+
+app.use(express.static("public", {
+    index: false,
+    setHeaders: (res, path) => {
+        if (path.endsWith("cart.html") ||
+            path.endsWith("checkout.html")) {
+            res.setHeader("Cache-Control", "no-store");
+        }
+    }
+}));
+
+
+// Make logged-in user information available in all EJS pages
+app.use((req, res, next) => {
+    res.locals.currentUser = req.user || null;
+    next();
+});
 
 const db = new pg.Client({
   user: process.env.PG_USER,
@@ -63,10 +184,17 @@ const orderPool = new pg.Pool({
     password: process.env.PG_PASSWORD,
     port: process.env.PG_PORT,
 });
-
 app.get("/", (req, res) => {
-  res.render("home.ejs");
+    res.sendFile(path.join(__dirname, "webpage.html"));
 });
+app.get("/login-register", (req, res) => {
+    res.render("home");
+});
+
+app.get("/webpage.html", (req, res) => {
+    res.sendFile(path.join(__dirname, "webpage.html"));
+});
+
 app.get("/menu.html", (req, res) => {
   res.sendFile(__dirname + "/menu.html");
 });
@@ -79,13 +207,21 @@ app.get("/register", (req, res) => {
   res.render("register.ejs");
 });
 
-app.get("/logout", (req, res, next) => {
-  req.logout(function (err) {
-    if (err) {
-      return next(err);
-    }
-    res.redirect("/");
-  });
+app.post("/logout", (req, res, next) => {
+    req.logout((err) => {
+        if (err) {
+            return next(err);
+        }
+
+        req.session.destroy((err) => {
+            if (err) {
+                return next(err);
+            }
+
+            res.clearCookie("connect.sid");
+            res.redirect("/");
+        });
+    });
 });
 app.get("/project", async (req, res) => {
   if (req.isAuthenticated()) {
@@ -215,7 +351,9 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL: "http://localhost:3000/auth/google/secrets",
+      callbackURL:
+  process.env.GOOGLE_CALLBACK_URL ||
+  "http://localhost:3000/auth/google/secrets",
       userProfileURL: "https://www.googleapis.com/oauth2/v3/userinfo",
     },
  async (accessToken, refreshToken, profile, cb) => {
@@ -967,6 +1105,9 @@ app.post("/api/orders", async (req, res) => {
             client.release();
         }
     }
+});
+app.get("/my-orders", ensureAuthenticated, (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "my-orders.html"));
 });
 
 app.listen(port, () => {

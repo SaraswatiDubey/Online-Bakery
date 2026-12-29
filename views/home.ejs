@@ -1,16 +1,30 @@
 <%- include('partials/header') %>
 
+<div class="home-hero">
+    <div class="home-content">
 
-<div class="jumbotron centered">
-  <div class="container">
-    <i class="fas fa-key fa-6x"></i>
-    <h1 class="display-3">Secrets</h1>
-    <p class="lead">Don't keep your secrets, share them anonymously!</p>
-    <hr>
-    <a class="btn btn-light btn-lg" href="/register" role="button">Register</a>
-    <a class="btn btn-dark btn-lg" href="/login" role="button">Login</a>
-    
-  </div>
+        <div class="home-icon">
+            <i class="fas fa-key"></i>
+        </div>
+
+        <h1>Secrets</h1>
+
+        <p>Don't keep your secrets, share them anonymously!</p>
+
+        <div class="home-buttons">
+            <a class="btn home-register-btn" href="/register">
+                Register
+            </a>
+
+            <a class="btn home-login-btn" href="/login">
+                Login
+            </a>
+            <a class="btn home-project-btn" href="/project">
+    <i class="fas fa-store"></i> Visit Our Bakery
+</a>
+        </div>
+
+    </div>
 </div>
 
 <%- include('partials/footer') %>

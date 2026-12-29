@@ -1,12 +1,82 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Secrets</title>
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Online Bakery</title>
+
+  <link rel="stylesheet"
+    href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+
+  <link rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/auth.css">
 </head>
 
 <body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand" href="/">Online Bakery</a>
+
+  <button class="navbar-toggler" type="button"
+    data-toggle="collapse" data-target="#bakeryNavbar">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="bakeryNavbar">
+
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="/login-register">Home</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/vegan-menu">Menu</a>
+      </li>
+
+      <% if (currentUser) { %>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/my-orders">My Orders</a>
+        </li>
+
+      <% } %>
+    </ul>
+
+    <ul class="navbar-nav">
+
+      <% if (currentUser) { %>
+
+        <li class="nav-item">
+          <span class="nav-link">
+            Welcome, <%= currentUser.email %>
+          </span>
+        </li>
+
+        <li class="nav-item">
+          <form action="/logout" method="POST">
+            <button type="submit"
+              class="btn btn-outline-danger">
+              Logout
+            </button>
+          </form>
+        </li>
+
+      <% } else { %>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/login">Login</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/register">Register</a>
+        </li>
+
+      <% } %>
+
+    </ul>
+  </div>
+</nav>

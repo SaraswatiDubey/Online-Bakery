@@ -6,22 +6,58 @@ body,html{
     height: 100%;
     width: 100%;
 }
-
-#h{
+#h {
     height: 20%;
-    background-color: lavender ;
-    color:crimson;
+    background-color: lavender;
+    color: crimson;
     font-size: 60px;
-    text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
-         
+    position: relative;
 }
- 
+
+/* MENU heading */
 #h h3 {
-      animation: mation 3s ease-in-out infinite alternate;
-      
+    animation: mation 3s ease-in-out infinite alternate;
+}
+
+/* My Cart styling */
+/* Back to Home - Left side */
+#h .back-home {
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background-color: crimson;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+/* My Cart - Right side */
+#h a:not(.back-home) {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    background-color: crimson;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+}
+
+/* Hover effect */
+#h a:hover {
+    background-color: darkred;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
 }
 #whole{
 background-color: lavender;
@@ -97,10 +133,10 @@ caption{
 }
 @keyframes mation{
     from{
-        transform:rotate(0deg);
+        transform:rotate(-10deg);
     }
     to{
-        transform:rotate(360deg);
+        transform:rotate(10deg);
     }
 }
 table{
@@ -159,4 +195,45 @@ table{
 .product-card p {
     margin: 8px 0;
     font-size: 16px;
+}
+/* Search input */
+#search-input {
+    width: 350px;
+    height: 45px;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* Category and Sorting dropdowns */
+#category-filter,
+#sort-products {
+    width: 250px;
+    height: 45px;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* Minimum and Maximum price */
+#min-price,
+#max-price {
+    width: 200px;
+    height: 45px;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+/* Add spacing below all filters */
+#search-input,
+#category-filter,
+#min-price,
+#max-price,
+#sort-products {
+    margin-bottom: 25px;
+}
+
+/* Add spacing before products */
+#product-container {
+    margin-top: 30px;
 }

@@ -113,10 +113,7 @@ body {
 
 }
 
-#login:hover {
-    background-color: rgb(141, 186, 186);
 
-}
 
 #try {
     background-color: aquamarine;
@@ -478,4 +475,471 @@ border-radius: 20%;
 
 #loc-rece{
     display: flex;
+}
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+
+    #header {
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+    }
+
+    #logo {
+        width: 100px;
+        margin-left: 10px;
+    }
+
+    .text {
+        width: auto;
+        padding: 10px;
+    }
+
+    #left:hover,
+    #right:hover {
+        width: 49%;
+        height: 90%;
+    }
+
+    #g1,
+    #g2 {
+        width: 45%;
+    }
+
+    .gift,
+    #g5,
+    #open {
+        max-width: 100%;
+    }
+
+    #post,
+    #last {
+        width: 85%;
+        max-width: 650px;
+    }
+
+    #order {
+        left: auto;
+        right: 30px;
+    }
+
+    #receipe {
+        margin-left: 0;
+        width: 90%;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    #header {
+        position: relative;
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #logo {
+        width: 80px;
+        height: 55px;
+        margin: 5px;
+    }
+
+    #tex {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .text {
+        width: auto;
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    #contact,
+    #login {
+        margin: 5px;
+    }
+
+    .icons {
+        margin: 5px;
+    }
+
+    #page1,
+    #page2,
+    #page3 {
+        height: auto;
+        min-height: 400px;
+    }
+
+    #strip {
+        height: auto;
+        padding: 15px 5px;
+        flex-wrap: wrap;
+        text-align: center;
+    }
+
+    #middle {
+        height: auto;
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    #left,
+    #right {
+        width: 100%;
+        height: 300px;
+        margin: 10px 0;
+    }
+
+    #left:hover,
+    #right:hover {
+        width: 100%;
+        height: 300px;
+    }
+
+    #leftupper {
+        font-size: 24px;
+    }
+
+    #leftbottom {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    #bot,
+    #ton {
+        margin: 10px;
+    }
+
+    #right .icon {
+        width: 15%;
+        margin: 0;
+        top: 10px;
+        left: 42%;
+    }
+
+    #bottom {
+        height: auto;
+        min-height: 80px;
+        padding: 15px;
+        text-align: center;
+    }
+
+    #G1,
+    #G2 {
+        height: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 15px 0;
+    }
+
+    #g1,
+    #g2 {
+        width: 90%;
+        height: auto;
+    }
+
+    .gift,
+    #g5,
+    #open {
+        max-width: 100%;
+    }
+
+    #post,
+    #last {
+        width: 90%;
+        height: auto;
+        min-height: 300px;
+    }
+
+    #order {
+        position: absolute;
+        left: auto;
+        right: 15px;
+        top: auto;
+        bottom: 20px;
+        width: 120px;
+        height: 70px;
+    }
+
+    #address {
+        left: 10px;
+        width: 150px;
+    }
+
+    #receipe {
+        width: 90%;
+        height: auto;
+        margin: 15px auto;
+    }
+
+    #loc-rece {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+/* ===== MOBILE LAYOUT FIXES ===== */
+@media screen and (max-width: 600px) {
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    #main {
+        height: auto;
+        width: 100%;
+    }
+
+    /* Navbar */
+    #header {
+        width: 100%;
+        height: auto;
+        min-height: 60px;
+        padding: 8px;
+        gap: 5px;
+        justify-content: center;
+    }
+
+    #logo {
+        width: 65px;
+        height: 45px;
+        margin: 5px;
+    }
+
+    .text {
+        font-size: 11px;
+        padding: 5px;
+    }
+
+    #contact {
+        font-size: 11px;
+        margin: 5px;
+    }
+
+    #login {
+        margin: 5px;
+        padding: 5px;
+    }
+
+    .icons {
+        margin: 5px;
+        padding: 5px;
+    }
+
+    #try {
+        margin: 5px;
+        padding: 6px;
+    }
+
+    /* First section */
+    #page1 {
+        height: auto;
+        width: 100%;
+    }
+
+    #middle {
+        height: auto;
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    #left, #right {
+        width: 100%;
+        height: 300px;
+        margin: 10px 0;
+    }
+
+    #left:hover, #right:hover {
+        width: 100%;
+        height: 300px;
+    }
+
+    #leftupper {
+        font-size: 22px;
+    }
+
+    #leftbottom {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    #bot, #ton {
+        margin: 10px 0;
+    }
+
+    #right .icon {
+        width: 50px;
+        height: 50px;
+        top: 40%;
+        left: 40%;
+        margin: 0;
+    }
+
+    #bottom {
+        font-size: 15px;
+        padding: 15px;
+    }
+
+    /* Offers section */
+    #page2 {
+        width: 100%;
+        height: auto;
+        min-height: 1000px;
+    }
+
+    #post, #last {
+        width: 90%;
+        max-width: 400px;
+        height: 250px;
+        min-height: 0;
+    }
+
+    #post img, #last img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    #pre {
+        width: 100%;
+        height: 100%;
+    }
+
+    #p2h {
+        height: auto;
+        min-height: 80px;
+        padding: 15px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    #p {
+        height: auto;
+    }
+
+    #G1, #G2 {
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 15px;
+    }
+
+    #g1, #g2, #g3, #g4, #g5, #g6 {
+        width: 100%;
+        height: auto;
+        min-width: 0;
+    }
+
+    .gift {
+        width: 100%;
+        height: auto;
+        animation: none;
+    }
+
+    .gift img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    #open {
+        width: 100%;
+        height: 100%;
+    }
+
+    #G2 button {
+        width: 100%;
+        height: 120px;
+    }
+
+    #G2 h2 {
+        font-size: 13px;
+    }
+
+    /* Delivery section */
+    #page3 {
+        width: 100%;
+        height: auto;
+        min-height: 500px;
+    }
+
+    #page3 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    #loc-rece {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    #address {
+        position: relative;
+        left: auto;
+        width: 180px;
+    }
+
+    #label h2 {
+        margin: 0;
+    }
+
+    #receipe {
+        width: 90%;
+        max-width: 350px;
+        height: 80px;
+        margin: 15px auto;
+    }
+
+    #rece-anchor h3 {
+        font-size: 14px;
+    }
+
+    #order {
+        position: absolute;
+        width: 120px;
+        height: 65px;
+        left: auto;
+        right: 15px;
+        top: auto;
+        bottom: 20px;
+    }
+}
+.login-register-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.login-register-link:hover {
+    color: #f0e5f5;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+.login-register-link p {
+    margin: 0;
+    cursor: pointer;
 }
