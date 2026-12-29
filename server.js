@@ -34,7 +34,7 @@ const PgSession = pgSession(session);
 app.use(
   session({
     store: new PgSession({
-      conString: `postgresql://${process.env.PG_USER}:${process.env.PG_PASSWORD}@${process.env.PG_HOST}:${process.env.PG_PORT}/${process.env.PG_DATABASE}`,
+      conString:  `postgresql://${process.env.PG_USER}:${process.env.PG_PASSWORD}@${process.env.PG_HOST}:${process.env.PG_PORT}/${process.env.PG_DATABASE}${process.env.NODE_ENV === "production" ? "?sslmode=require" : ""}`,
     }),
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -173,17 +173,23 @@ const db = new pg.Client({
   database: process.env.PG_DATABASE,
   password: process.env.PG_PASSWORD,
   port: process.env.PG_PORT,
+  ssl: process.env.NODE_ENV === "production"
+    ? { rejectUnauthorized: false }
+    : false,
 });
-db.connect();
 
+db.connect();
 // PostgreSQL connection pool for order transactions
 const orderPool = new pg.Pool({
-    user: process.env.PG_USER,
-    host: process.env.PG_HOST,
-    database: process.env.PG_DATABASE,
-    password: process.env.PG_PASSWORD,
-    port: process.env.PG_PORT,
-});
+  user: process.env.PG_USER,
+  host: process.env.PG_HOST,
+  database: process.env.PG_DATABASE,
+  password: process.env.PG_PASSWORD,
+  port: process.env.PG_PORT,
+  ssl: process.env.NODE_ENV === "production"
+    ? { rejectUnauthorized: false }
+    : false,
+}); 
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "webpage.html"));
 });
