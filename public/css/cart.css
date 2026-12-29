@@ -50,3 +50,57 @@ header a {
     background: white;
     border-radius: 10px;
 }
+/* Mobile Cart Responsive Fix */
+* {
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 768px) {
+
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        padding: 12px;
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    #cart-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .cart-item {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .cart-item img {
+        width: 90px;
+        height: 90px;
+        flex-shrink: 0;
+    }
+
+    .cart-item button {
+        max-width: 100%;
+    }
+
+    #cart-summary {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px;
+        overflow-wrap: anywhere;
+    }
+}
