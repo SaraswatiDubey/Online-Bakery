@@ -997,3 +997,11 @@ border-radius: 20%;
         text-align: center;
     }
 }
+@media screen and (max-width: 600px) {
+  #bot, #ton {
+    width: 65%;
+    max-width: 160px;
+    min-height: 45px;
+    padding: 10px;
+  }
+}
